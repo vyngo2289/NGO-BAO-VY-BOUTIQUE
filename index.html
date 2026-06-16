@@ -22,7 +22,6 @@
                 <li><a href="giohang.html">Giỏ Hàng</a></li>
                 <li><a href="lienhe.html">Liên Hệ</a></li>
                   <li><a href="dangnhap.html">Login</a></li>
-                  <li><a href="nguoitruycap.html">Người Truy Cập</a></li>
                   
             </ul>
         </nav>
@@ -301,123 +300,8 @@ function escapeHtml(string) {
     </footer>
     <button id="chatbot-toggle-btn">Tư vấn</button>
     <div class="chatbot-popup"...
-    /* Reset CSS cơ bản */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: #f4f7f6;
-            color: #333;
-            line-height: 1.6;
-        }
-
-        /* Styling cho Thanh Menu (Navbar) */
-        nav {
-            background-color: #2c3e50;
-            padding: 15px 0;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-
-        nav ul {
-            display: flex;
-            justify-content: center;
-            list-style: none;
-        }
-
-        nav ul li {
-            margin: 0 15px;
-        }
-
-        nav ul li a {
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 18px;
-            font-weight: 600;
-            padding: 8px 16px;
-            border-radius: 4px;
-            transition: all 0.3s ease; /* Tạo hiệu ứng mượt mà khi đổi màu */
-        }
-
-        /* HIỆU ỨNG ĐỔI MÀU KHI DI CHUỘT (HOVER) */
-        nav ul li a:hover {
-            background-color: #e74c3c; /* Đổi nền sang màu đỏ cam */
-            color: #ffffff;             /* Giữ chữ màu trắng */
-        }
-
-        /* Nội dung chính Trang chủ */
-        .container {
-            max-width: 800px;
-            margin: 50px auto;
-            padding: 20px;
-            background: #ffffff;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            text-align: center;
-        }
-
-        h1 {
-            color: #2c3e50;
-            margin-bottom: 20px;
-        }
-
-        /* Khu vực hiển thị số người truy cập */
-        .counter-box {
-            margin-top: 30px;
-            padding: 20px;
-            background-color: #edf2f7;
-            border-radius: 6px;
-            display: inline-block;
-        }
-
-        .counter-box p {
-            font-size: 16px;
-            color: #718096;
-        }
-
-        #visit-count {
-            font-size: 32px;
-            font-weight: bold;
-            color: #2b6cb0;
-            display: block;
-            margin-top: 5px;
-        }
-    </style>
-</head>
-<body>
-
-    <nav>
-        <ul>
-            <li><a href="#">Trang Chủ</a></li>
-            <li><a href="#">Giới Thiệu</a></li>
-            <li><a href="#">Dịch Vụ</a></li>
-            <li><a href= >Liên Hệ</a></li>
-        </ul>
-    </nav>
-
-    <div class="container">
-        <h1>Chào Mừng Bạn Đến Với Bao Vy Boutique</h1>
-        <p>Đây là một trang web mẫu có hiệu ứng đổi màu menu khi di chuột và đếm số lượt truy cập tự động.</p>
-        
-        <div class="counter-box">
-            <p>Số lượt truy cập trang chủ:</p>
-            <span id="visit-count">Đang tải...</span>
-        </div>
-    </div>
-
-    <script>
-        // Sử dụng dịch vụ CountAPI miễn phí để đếm lượt truy cập ngẫu nhiên cho website này
-        // Thay thế "mywebsite2026" bằng tên bất kỳ để reset bộ đếm của riêng bạn
-        function cb(response) {
-            document.getElementById('visit-count').innerText = response.value;
-        }
-    </script>
-    <script async src="https://api.countapi.xyz/hit/mywebsite2026/visits?callback=cb"></script>
-    
     
 
 </body>
 </html>
+
