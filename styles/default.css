@@ -1,0 +1,348 @@
+@charset "utf-8";
+/* CSS Document */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #fcfcfc;
+    color: #333;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+header {
+    background: #fff;
+    padding: 20px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a:hover, nav ul li a.active {
+    color: #ff5e62;
+    border-bottom: 2px solid #ff5e62;
+    padding-bottom: 5px;
+}
+
+/* Footer */
+footer {
+    background: #111;
+    color: #fff;
+    text-align: center;
+    padding: 30px;
+    margin-top: 50px;
+    font-size: 14px;
+}
+
+/* Các Nút (Buttons) dùng chung */
+.btn {
+    display: inline-block;
+    padding: 10px 25px;
+    background: #111;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+.btn:hover {
+    background: #ff5e62;
+}
+
+/* Grid Sản phẩm dùng chung */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    padding: 40px 10%;
+}
+
+.product-card {
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    padding: 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.product-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.product-card h3 {
+    margin: 15px 0 5px;
+    font-size: 16px;
+}
+
+.product-card .price {
+    color: #ff5e62;
+    font-weight: bold;
+    margin-bottom: 15px;
+}#clothing-chatbot-container {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 999999; /* Đảm bảo luôn nổi lên trên cùng */
+}
+
+/* Nút bong bóng chat */
+#chat-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #111111; /* Màu đen sang trọng cho shop quần áo */
+    color: white;
+    text-align: center;
+    line-height: 60px;
+    font-size: 24px;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+#chat-circle:hover {
+    transform: scale(1.1);
+}
+.chat-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background: #ff4d4f;
+    color: white;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    line-height: 1;
+}
+
+/* Khung Chat */
+#chat-box {
+    width: 350px;
+    max-width: 85vw;
+    height: 450px;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transform-origin: bottom right;
+}
+.chat-box-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0);
+}
+.shadow {
+    box-shadow: 0 5px 40px rgba(0,0,0,0.16);
+}
+
+/* Header của khung chat */
+.chat-box-header {
+    background: #111111;
+    color: white;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+.bot-avatar {
+    font-size: 24px;
+    background: rgba(255,255,255,0.2);
+    padding: 5px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+.bot-info h4 { margin: 0; font-size: 15px; }
+.bot-info p { margin: 0; font-size: 11px; color: #aaa; }
+.close-icon {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #ccc;
+}
+.close-icon:hover { color: #fff; }
+/* Container tổng */
+#clothing-chatbot-container {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 999999; /* Đảm bảo luôn nổi lên trên cùng */
+}
+
+/* Nút bong bóng chat */
+#chat-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #111111; /* Màu đen sang trọng cho shop quần áo */
+    color: white;
+    text-align: center;
+    line-height: 60px;
+    font-size: 24px;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+#chat-circle:hover {
+    transform: scale(1.1);
+}
+.chat-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background: #ff4d4f;
+    color: white;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    line-height: 1;
+}
+
+/* Khung Chat */
+#chat-box {
+    width: 350px;
+    max-width: 85vw;
+    height: 450px;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transform-origin: bottom right;
+}
+.chat-box-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0);
+}
+.shadow {
+    box-shadow: 0 5px 40px rgba(0,0,0,0.16);
+}
+
+/* Header của khung chat */
+.chat-box-header {
+    background: #111111;
+    color: white;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+.bot-avatar {
+    font-size: 24px;
+    background: rgba(255,255,255,0.2);
+    padding: 5px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+.bot-info h4 { margin: 0; font-size: 15px; }
+.bot-info p { margin: 0; font-size: 11px; color: #aaa; }
+.close-icon {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #ccc;
+}
+.close-icon:hover { color: #fff; }
+
+/* Thân chat (Nơi hiện tin nhắn) */
+.chat-box-body {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background: #f7f7f7;
+}
+.chat-msg {
+    margin-bottom: 15px;
+    display: flex;
+}
+.chat-msg.bot { justify-content: flex-start; }
+.chat-msg.user { justify-content: flex-end; }
+.cm-msg-text {
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+.bot .cm-msg-text {
+    background: #ffffff;
+    color: #333;
+    border-top-left-radius: 0;
+}
+.user .cm-msg-text {
+    background: #111111;
+    color: white;
+    border-top-right-radius: 0;
+}
+
+/* Chân chat (Ô nhập liệu) */
+.chat-input-area {
+    padding: 10px;
+    background: #fff;
+    display: flex;
+    border-top: 1px solid #eee;
+}
+#chat-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 10px;
+    font-size: 14px;
+}
+.chat-submit-btn {
+    background: #111111;
+    color: white;
+    border: none;
+    padding: 0 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.chat-submit-btn:hover { background: #333; }

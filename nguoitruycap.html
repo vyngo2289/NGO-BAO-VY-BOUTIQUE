@@ -1,0 +1,196 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Ứng dụng jQuery</title>
+
+    <!-- Thư viện jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body{
+            font-family: Arial;
+            margin:0;
+            background:#f4f4f4;
+        }
+
+        header{
+            background:#2196F3;
+            color:white;
+            text-align:center;
+            padding:20px;
+        }
+
+        #menu{
+            background:#333;
+            color:white;
+            padding:15px;
+            cursor:pointer;
+            text-align:center;
+        }
+
+        #submenu{
+            display:none;
+            background:#555;
+            padding:10px;
+            text-align:center;
+        }
+
+        #submenu a{
+            color:white;
+            text-decoration:none;
+            margin:0 15px;
+        }
+
+        .container{
+            width:80%;
+            margin:auto;
+            padding:20px;
+        }
+
+        .box{
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            margin-bottom:20px;
+        }
+
+        button{
+            padding:10px 20px;
+            background:#4CAF50;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        img{
+            width:300px;
+            border-radius:10px;
+        }
+		  #counter{
+            font-size:30px;
+            color:green;
+            font-weight:bold;
+        }
+       </style>
+</head>
+<body>
+
+<header>
+    <h1>Website Sinh Động Với jQuery</h1>
+</header>
+
+<div id="menu">
+    ☰ DANH MỤC
+</div>
+
+<div id="submenu">
+    <a href="#">Trang chủ</a>
+    <a href="#">Sản phẩm</a>
+    <a href="#">Tin tức</a>
+    <a href="#">Liên hệ</a>
+</div>
+
+<div class="container">
+
+    <div class="box">
+        <h2>Đổi màu nền</h2>
+        <button id="changeColor">Đổi màu nền</button>
+    </div>
+
+    <div class="box">
+        <h2>Giới thiệu</h2>
+        <button id="showHide">Hiện / Ẩn nội dung</button>
+
+        <p id="content">
+            Đây là nội dung được điều khiển bằng jQuery.
+            Khi nhấn nút, nội dung sẽ xuất hiện hoặc biến mất.
+        </p>
+    </div>
+
+    <div class="box">
+        <h2>Hiệu ứng ảnh</h2>
+        <img id="photo"
+             src="https://picsum.photos/300/200"
+             alt="Ảnh minh họa">
+    </div>
+<p>Số lượt truy cập:</p>
+    <div id="counter">0</div>
+</div>
+
+<script>
+$(document).ready(function(){
+
+    // Menu trượt
+    $("#menu").click(function(){
+        $("#submenu").slideToggle();
+    });
+
+    // Đổi màu nền ngẫu nhiên
+    $("#changeColor").click(function(){
+
+        lets colors = [
+            "#F8BBD0",
+            "#BBDEFB",
+            "#C8E6C9",
+            "#FFF9C4",
+            "#D1C4E9"
+        ];
+
+        let random =
+            colors[Math.floor(Math.random()*colors.length)];
+
+        $("body").css("background", random);
+    });
+
+    // Hiện ẩn nội dung
+    $("#showHide").click(function(){
+        $("#content").fadeToggle();
+    });
+
+    // Phóng to ảnh khi rê chuột
+    $("#photo").hover(
+        function(){
+            $(this).animate({
+                width:"350px"
+            },300);
+        },
+        function(){
+            $(this).animate({
+                width:"300px"
+            },300);
+        }
+    );
+
+});
+
+        // Lấy số lượt truy cập hiện tại
+        let visits = localStorage.getItem("visitCount");
+
+        if(visits === null){
+            visits = 1;
+        }else{
+            visits = parseInt(visits) + 1;
+        }
+
+        // Lưu lại
+        localStorage.setItem("visitCount", visits);
+
+        // Hiển thị
+        document.getElementById("counter").innerText = visits;
+    </script>
+
+</body>
+</html>
+
+</body>
+</html>

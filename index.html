@@ -1,0 +1,423 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+<link href="styles/default.css" type="text/css" rel="stylesheet" />
+<script src="scripts/taitrang.js"></script>
+</head>
+
+<body>
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">BAO VY BOUTIQUE</div>
+        <nav>
+            <ul>
+                <li><a href="sanpham.html" class="active">Trang Chủ</a></li>
+                <li><a href="sanpham.html">Cửa Hàng</a></li>
+                <li><a href="sanpham.html">Chi Tiết</a></li>
+                <li><a href="giohang.html">Giỏ Hàng</a></li>
+                <li><a href="lienhe.html">Liên Hệ</a></li>
+                  <li><a href="dangnhap.html">Login</a></li>
+                  <li><a href="nguoitruycap.html">Người Truy Cập</a></li>
+                  
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>NEW COLLECTION 2026</h1>
+        <p>Khám phá phong cách tối giản, định hình cá tính riêng bạn.</p>
+        <br>
+        <a href="shop.html" class="btn">Mua Ngay</a>
+    </section>
+
+    <h2 class="section-title">SẢN PHẨM NỔI BẬT</h2>
+    <section class="product-grid">
+        <div class="product-card">
+          <img src="2aOboQaga6LXQaF4fVA5Tig9UZirQHKrHvrEp0Eq.jpg" width="960" height="1280" alt="ÁO REN TƠ CAO CẤP" />
+            <h3>ÁO REN TƠ CAO CẤP</h3>
+            <div class="price">890.000 đ</div>
+            <a href="detail.html" class="btn">Xem chi tiết</a>
+      </div>
+        <div class="product-card">
+           <img src="2aOboQaga5tsRKPoo6xPM5bdvbQlI18XhvSg3JrM.jpg" width="960" height="1280" alt="ÁO VOAN TRỄ VAI" />
+<h3>ÁO VOAN TRẼ VAI QCCC</h3>
+            <div class="price">750.000 đ</div>
+            <a href="detail.html" class="btn">Xem chi tiết</a>
+      </div>
+        <div class="product-card">
+          <img src="2aOboQagdvR4ns6zPdqp9iWGFXJVqwMRr3xhWMfg.jpg" width="960" height="1280" alt="ĐẦM MAXI TƠ LỤA" />
+<h3>ĐẦM MAXI TƠ LỤA QCCC</h3>
+            <div class="price">970.000 đ</div>
+            <a href="detail.html" class="btn">Xem chi tiết</a>
+      </div>
+       <div class="product-card">
+       <img src="2aOboQagdvI3ItXndsot0C2GNZ68Jjph6mF2iACG.jpg" width="970" height="1280" alt="SET VÁY KẺ QCCC" />
+<h3>SET VÁY KẺ QCCC</h3>
+            <div class="price">1.250.000 đ</div>
+            <a href="detail.html" class="btn">Xem chi tiết</a>
+      </div>
+    </section>
+<div id="shop-bot-wrapper">
+    <div id="shop-bot-circle" onclick="toggleShopBot(true)">
+        <span style="font-size: 26px;">💬</span>
+        <div id="shop-bot-badge">1</div>
+    </div>
+
+    <div id="shop-bot-window" class="shop-bot-hidden">
+        <div class="shop-bot-header">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="font-size: 24px; background: rgba(255,255,255,0.2); padding: 5px; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;">👕</div>
+                <div>
+                    <h4 style="margin: 0; font-size: 14px; font-weight: 600;">Fashion Assistant</h4>
+                    <span style="font-size: 11px; color: #a0aec0;">Online tự động 24/7</span>
+                </div>
+            </div>
+            <span class="shop-bot-close" onclick="toggleShopBot(false)">&times;</span>
+        </div>
+
+        <div id="shop-bot-body">
+            <div class="sb-msg sb-bot">
+                <div class="sb-text">Xin chào! Shop quần áo có thể giúp gì cho bạn hôm nay? Bạn cần tư vấn size, xem giá hay phí ship ạ? ✨</div>
+            </div>
+        </div>
+
+        <div class="shop-bot-footer">
+            <input type="text" id="shop-bot-input" placeholder="Nhập câu hỏi của bạn..." onkeypress="handleBotKeyPress(event)">
+            <button type="button" id="shop-bot-send" onclick="sendShopBotMessage()">Gửi</button>
+        </div>
+    </div>
+</div>
+
+<style>
+#shop-bot-wrapper {
+    position: fixed !important;
+    bottom: 20px !important;
+    right: 20px !important;
+    z-index: 9999999 !important; /* Đảm bảo nổi lên trên tất cả các thành phần khác */
+    font-family: Arial, sans-serif !important;
+}
+#shop-bot-circle {
+    width: 60px;
+    height: 60px;
+    background: #000000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    position: relative;
+}
+#shop-bot-circle:hover { transform: scale(1.08); }
+#shop-bot-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background: #ff4d4f;
+    color: white;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+#shop-bot-window {
+    position: absolute;
+    bottom: 75px;
+    right: 0;
+    width: 330px;
+    height: 430px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.25);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: all 0.25s ease-in-out;
+    transform-origin: bottom right;
+}
+.shop-bot-hidden {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: scale(0.5) !important;
+    pointer-events: none !important;
+}
+.shop-bot-header {
+    background: #111;
+    color: white;
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.shop-bot-close {
+    font-size: 26px;
+    cursor: pointer;
+    color: #ccc;
+    line-height: 1;
+}
+.shop-bot-close:hover { color: white; }
+#shop-bot-body {
+    flex: 1;
+    padding: 15px;
+    background: #f7f7f7;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.sb-msg { display: flex; width: 100%; }
+.sb-bot { justify-content: flex-start; }
+.sb-user { justify-content: flex-end; }
+.sb-text {
+    max-width: 75%;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    line-height: 1.4;
+    border-radius: 12px;
+    word-wrap: break-word;
+}
+.sb-bot .sb-text {
+    background: white;
+    color: #222;
+    border-top-left-radius: 2px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+.sb-user .sb-text {
+    background: #111;
+    color: white;
+    border-top-right-radius: 2px;
+}
+.shop-bot-footer {
+    display: flex;
+    padding: 8px;
+    background: white;
+    border-top: 1px solid #eee;
+    gap: 6px;
+}
+#shop-bot-input {
+    flex: 1;
+    border: 1px solid #e2e8f0;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+}
+#shop-bot-input:focus { border-color: #a0aec0; }
+#shop-bot-send {
+    background: #111;
+    color: white;
+    border: none;
+    padding: 0 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+}
+#shop-bot-send:hover { background: #333; }
+</style>
+
+<script>
+function toggleShopBot(open) {
+    var botWin = document.getElementById('shop-bot-window');
+    var badge = document.getElementById('shop-bot-badge');
+    if (open) {
+        botWin.classList.remove('shop-bot-hidden');
+        if(badge) badge.style.display = 'none';
+    } else {
+        botWin.classList.add('shop-bot-hidden');
+    }
+}
+
+function handleBotKeyPress(event) {
+    if (event.key === 'Enter') {
+        sendShopBotMessage();
+    }
+}
+
+function sendShopBotMessage() {
+    var inputEl = document.getElementById('shop-bot-input');
+    var bodyEl = document.getElementById('shop-bot-body');
+    var text = inputEl.value.trim();
+    
+    if (text === '') return;
+
+    // 1. Hiển thị tin nhắn của Khách
+    var userHtml = '<div class="sb-msg sb-user"><div class="sb-text">' + escapeHtml(text) + '</div></div>';
+    bodyEl.insertAdjacentHTML('beforeend', userHtml);
+    inputEl.value = ''; // Xóa ô nhập
+    bodyEl.scrollTop = bodyEl.scrollHeight; // Cuộn xuống
+
+    // 2. Chờ 0.8 giây rồi Bot trả lời
+    setTimeout(function() {
+        var replyText = generateBotReply(text);
+        var botHtml = '<div class="sb-msg sb-bot"><div class="sb-text">' + replyText + '</div></div>';
+        bodyEl.insertAdjacentHTML('beforeend', botHtml);
+        bodyEl.scrollTop = bodyEl.scrollHeight;
+    }, 800);
+}
+
+// Bộ lọc kịch bản từ khóa thông minh cho shop quần áo
+function generateBotReply(userInput) {
+    var input = userInput.toLowerCase();
+
+    if (input.includes('size') || input.includes('đo') || input.includes('kích cỡ') || input.includes('nặng') || input.includes('cao')) {
+        return "Bên mình có đủ size từ S đến XL cho các dòng áo phông và quần ạ. Bạn để lại [Chiều cao + Cân nặng], shop chọn size chuẩn cho bạn liền nhé! 📏";
+    }
+    if (input.includes('giá') || input.includes('nhiêu') || input.includes('bán') || input.includes('đắt')) {
+        return "Dạ các sản phẩm áo thun/sơ mi có giá từ 190k - 290k, áo khoác/hoodie từ 390k ạ. Bạn thích mẫu nào gửi ảnh hoặc tên để shop báo giá chuẩn kèm ưu đãi ạ! 💸";
+    }
+    if (input.includes('ship') || input.includes('giao hàng') || input.includes('vận chuyển') || input.includes('bao lâu')) {
+        return "🚚 Phí ship toàn quốc đồng giá 30k, đơn hàng từ 500k shop hỗ trợ FREESHIP hoàn toàn! Thời gian nhận hàng: Nội thành 1-2 ngày, tỉnh khác 3-4 ngày ạ.";
+    }
+    if (input.includes('đổi') || input.includes('trả') || input.includes('chật') || input.includes('rộng')) {
+        return "Bạn hoàn toàn yên tâm nhé! Shop hỗ trợ đổi size hoặc đổi mẫu lỗi trong vòng 7 ngày kể từ khi nhận hàng, miễn là sản phẩm còn nguyên tag mác ạ. 🔄";
+    }
+    if (input.includes('hi') || input.includes('hello') || input.includes('chào') || input.includes('shop ơi')) {
+        return "Dạ shop chào bạn! Bạn đang muốn tìm đồ đi chơi, đi làm hay đi học để shop gửi mẫu tư vấn cho mình ạ? 🥰";
+    }
+    if (input.includes('địa chỉ') || input.includes('cửa hàng') || input.includes('ở đâu')) {
+        return "Hiện tại shop đang bán online và giao hàng nhanh toàn quốc ạ. Bạn được quyền kiểm tra hàng trước khi thanh toán nên cứ yên tâm nha! 🏠";
+    }
+
+    // Trả lời mặc định nếu không khớp từ khóa nào
+    return "Cảm ơn bạn đã quan tâm! Yêu cầu của bạn đã được ghi lại. Nhân viên trực máy sẽ vào hỗ trợ, check kho và phản hồi bạn ngay sau ít phút nữa ạ! ❤️";
+}
+
+// Hàm chống lỗi bảo mật XSS khi hiển thị text
+function escapeHtml(string) {
+    return String(string).replace(/[&<>"'`=\/]/g, function (s) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '/': '&#x2F;', '=': '&#x3D;', '`': '&#x60;' }[s];
+    });
+}
+</script>
+    <footer>
+        <p>&copy; 2026 BAO VY BOUTIQUE. design by Bao Vy.</p>
+    </footer>
+    <button id="chatbot-toggle-btn">Tư vấn</button>
+    <div class="chatbot-popup"...
+    /* Reset CSS cơ bản */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Styling cho Thanh Menu (Navbar) */
+        nav {
+            background-color: #2c3e50;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s ease; /* Tạo hiệu ứng mượt mà khi đổi màu */
+        }
+
+        /* HIỆU ỨNG ĐỔI MÀU KHI DI CHUỘT (HOVER) */
+        nav ul li a:hover {
+            background-color: #e74c3c; /* Đổi nền sang màu đỏ cam */
+            color: #ffffff;             /* Giữ chữ màu trắng */
+        }
+
+        /* Nội dung chính Trang chủ */
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        /* Khu vực hiển thị số người truy cập */
+        .counter-box {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #edf2f7;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .counter-box p {
+            font-size: 16px;
+            color: #718096;
+        }
+
+        #visit-count {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2b6cb0;
+            display: block;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="#">Trang Chủ</a></li>
+            <li><a href="#">Giới Thiệu</a></li>
+            <li><a href="#">Dịch Vụ</a></li>
+            <li><a href= >Liên Hệ</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>Chào Mừng Bạn Đến Với Bao Vy Boutique</h1>
+        <p>Đây là một trang web mẫu có hiệu ứng đổi màu menu khi di chuột và đếm số lượt truy cập tự động.</p>
+        
+        <div class="counter-box">
+            <p>Số lượt truy cập trang chủ:</p>
+            <span id="visit-count">Đang tải...</span>
+        </div>
+    </div>
+
+    <script>
+        // Sử dụng dịch vụ CountAPI miễn phí để đếm lượt truy cập ngẫu nhiên cho website này
+        // Thay thế "mywebsite2026" bằng tên bất kỳ để reset bộ đếm của riêng bạn
+        function cb(response) {
+            document.getElementById('visit-count').innerText = response.value;
+        }
+    </script>
+    <script async src="https://api.countapi.xyz/hit/mywebsite2026/visits?callback=cb"></script>
+    
+    
+
+</body>
+</html>
